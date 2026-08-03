@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/bookmark/">
+    <Project Path="bookmark/BookMark.csproj" />
+  </Folder>
+  <Folder Name="/bookmarktest/">
+    <Project Path="bookmarktest/BootMarkTest.csproj" />
+  </Folder>
+</Solution>
