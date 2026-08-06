@@ -12,9 +12,9 @@ public class BookMarkService: IBookService
         _bookmarks = new List<BookMarkEntity>();
     }
 
-    public void AddBookMark(string name, string url)
+    public void AddBookMark(string name, string url, string category)
     {
-        _bookmarks.Add(new BookMarkEntity { Name = name, Url = url });
+        _bookmarks.Add(new BookMarkEntity { Name = name, Url = url, Category = category });
     }
 
     public List<BookMarkEntity> ListBookMarks()
@@ -39,18 +39,18 @@ public class BookMarkService: IBookService
         {
             _bookmarks.Remove(bookmark);
         }
-        return bookmark ?? new BookMarkEntity(){ Name = string.Empty, Url = string.Empty };
+        return bookmark ?? new BookMarkEntity();
     }
 
-    public BookMarkEntity UpdateBookMark(string name, string url)
+    public BookMarkEntity UpdateBookMark(string name, string url, string category)
     {
         var bookmark = GetBookMark(name);
         if (bookmark != null)
         {
             _bookmarks.Remove(bookmark);
-            _bookmarks.Add(new BookMarkEntity { Name = name, Url = url });
+            _bookmarks.Add(new BookMarkEntity(name, url, category));
         }
-        return bookmark ?? new BookMarkEntity(){ Name = string.Empty, Url = string.Empty };
+        return bookmark ?? new BookMarkEntity();
     }
 
 

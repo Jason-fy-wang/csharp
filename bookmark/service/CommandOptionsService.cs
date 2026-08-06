@@ -68,14 +68,21 @@ public class CommandOptionsService
         {
             Required = true
         };
+        Option<String> category = new Option<string>("--category", new string[] { "-c" })
+        {
+            Required = true
+        };
+        category.AcceptOnlyFromAmong("ToRead","Tech", "Social", "Other");
         add.Options.Add(option);
         add.Options.Add(option1);
+        add.Options.Add(category);
 
         add.SetAction((parseResult) =>
         {
             string name = parseResult.GetRequiredValue(option);
             string url = parseResult.GetRequiredValue(option1);
-            _bookMarkService.AddBookMark(name, url);
+            string cat = parseResult.GetRequiredValue(category);
+            _bookMarkService.AddBookMark(name, url, cat);
         });
 
         return add;
@@ -118,17 +125,24 @@ public class CommandOptionsService
         {
             Required = true
         };
+        Option<String> categoryOption = new Option<string>("--category", new string[] { "-c" })
+        {
+            Required = true
+        };
+        categoryOption.AcceptOnlyFromAmong("ToRead","Tech", "Social", "Other");
         update.Options.Add(nameOption);
         update.Options.Add(urlOption);
+        update.Options.Add(categoryOption);
 
         update.SetAction((parseResult) =>
         {
             string name = parseResult.GetRequiredValue(nameOption);
             string url = parseResult.GetRequiredValue(urlOption);
-            var updatedBookmark = _bookMarkService.UpdateBookMark(name, url);
+            string cat = parseResult.GetRequiredValue(categoryOption);
+            var updatedBookmark = _bookMarkService.UpdateBookMark(name, url, cat);
             if (updatedBookmark.Name != string.Empty)
             {
-                Console.WriteLine($"Updated bookmark: Name: {updatedBookmark.Name}, URL: {updatedBookmark.Url}");
+                Console.WriteLine($"Updated bookmark: Name: {updatedBookmark.Name}, URL: {updatedBookmark.Url}, Category: {updatedBookmark.Category}");
             }
             else
             {

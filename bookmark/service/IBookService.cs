@@ -4,7 +4,7 @@ namespace BookMark.service;
 
 public interface IBookService
 {
-    void AddBookMark(string name, string url);
+    void AddBookMark(string name, string url, string category);
 
     List<BookMarkEntity> ListBookMarks();
 
@@ -12,6 +12,6 @@ public interface IBookService
 
     BookMarkEntity DeleteBookMark(string name);
 
-    BookMarkEntity UpdateBookMark(string name, string url);
+    BookMarkEntity UpdateBookMark(string name, string url, string category);
 
 }
