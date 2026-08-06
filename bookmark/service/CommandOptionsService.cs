@@ -5,7 +5,6 @@ namespace BookMark.service;
 
 public class CommandOptionsService
 {
-
     private readonly BookMarkService _bookMarkService;
 
     public CommandOptionsService(BookMarkService bookMarkService)
@@ -36,7 +35,10 @@ public class CommandOptionsService
 
         LinkCommand.Options.Add(nameOption);
         LinkCommand.Options.Add(urlOption);
-        LinkCommand.Subcommands.Add(BuildListCommand());        
+        LinkCommand.Subcommands.Add(BuildListCommand());
+        LinkCommand.Subcommands.Add(BuildAddCommand());
+        LinkCommand.Subcommands.Add(BuildDeleteCommand());
+        LinkCommand.Subcommands.Add(BuildUpdateCommand());      
         return LinkCommand;
     }
 
@@ -47,7 +49,10 @@ public class CommandOptionsService
 
         ListCommand.SetAction((parseResult) =>
         {
-            
+            _bookMarkService.ListBookMarks().ForEach(bookmark =>
+            {
+                Console.WriteLine($"Name: {bookmark.Name}, URL: {bookmark.Url}");
+            });
         });
         return ListCommand;
     }
@@ -70,9 +75,67 @@ public class CommandOptionsService
         {
             string name = parseResult.GetRequiredValue(option);
             string url = parseResult.GetRequiredValue(option1);
-            
+            _bookMarkService.AddBookMark(name, url);
         });
 
         return add;
+    }
+
+    public Command BuildDeleteCommand()
+    {
+        Command delete = new Command("delete", "Delete a bookmark link");
+        Option<String> option = new Option<string>("--name", new string[] { "-n" })
+        {
+            Required = true
+        };
+        delete.Options.Add(option);
+
+        delete.SetAction((parseResult) =>
+        {
+            string name = parseResult.GetRequiredValue(option);
+            var deletedBookmark = _bookMarkService.DeleteBookMark(name);
+            if (deletedBookmark.Name != string.Empty)
+            {
+                Console.WriteLine($"Deleted bookmark: Name: {deletedBookmark.Name}, URL: {deletedBookmark.Url}");
+            }
+            else
+            {
+                Console.WriteLine($"No bookmark found with name: {name}");
+            }
+        });
+
+        return delete;
+    }
+
+    public Command BuildUpdateCommand()
+    {
+        Command update = new Command("update", "Update a bookmark link");
+        Option<String> nameOption = new Option<string>("--name", new string[] { "-n" })
+        {
+            Required = true
+        };
+        Option<String> urlOption = new Option<string>("--url", new string[] { "-u" })
+        {
+            Required = true
+        };
+        update.Options.Add(nameOption);
+        update.Options.Add(urlOption);
+
+        update.SetAction((parseResult) =>
+        {
+            string name = parseResult.GetRequiredValue(nameOption);
+            string url = parseResult.GetRequiredValue(urlOption);
+            var updatedBookmark = _bookMarkService.UpdateBookMark(name, url);
+            if (updatedBookmark.Name != string.Empty)
+            {
+                Console.WriteLine($"Updated bookmark: Name: {updatedBookmark.Name}, URL: {updatedBookmark.Url}");
+            }
+            else
+            {
+                Console.WriteLine($"No bookmark found with name: {name}");
+            }
+        });
+
+        return update;
     }
 }

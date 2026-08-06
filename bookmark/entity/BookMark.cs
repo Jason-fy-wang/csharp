@@ -2,8 +2,14 @@ using System;
 
 namespace BookMark.entity;
 
-public class BookMark
+public class BookMarkEntity
 {
-    public required string name { get; set; }
-    public required string url { get; set; }
+    public required string Name { get; set; }
+    public required string Url { get; set; }
+
+    public BookMarkEntity()
+    {
+        Name = string.Empty;
+        Url = string.Empty;
+    }
 }
