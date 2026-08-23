@@ -4,14 +4,14 @@ using BookMark.service;
 
 namespace BookMark.command.link.subcmd;
 
-public class UpdateCommand: Command
+public class LinkUpdateCommand: Command
 {
     private readonly IBookService _bookService;
     private readonly Option<string> _nameOption;
     private readonly Option<string> _urlOption ;
     private readonly Option<string> _categoryOption;
 
-    public UpdateCommand(IBookService bookService) : base("update", "Update a bookmark")
+    public LinkUpdateCommand(IBookService bookService) : base("update", "Update a bookmark")
     {
         _bookService = bookService;
         

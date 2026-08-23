@@ -3,14 +3,14 @@ using System.CommandLine;
 using BookMark.service;
 namespace BookMark.command.link.subcmd;
 
-public class AddCommand: Command
+public class LinkAddCommand: Command
 {   
     private readonly Option<string> _nameOption;
     private readonly Option<string> _urlOption ;
     private readonly Option<string> _categoryOption;
     private readonly IBookService _bookService;
 
-    public AddCommand(IBookService bookService) : base("add", "Add a new bookmark")
+    public LinkAddCommand(IBookService bookService) : base("add", "Add a new bookmark")
     {
         _bookService = bookService;
         _nameOption = new Option<string>("--name", ["-n"])

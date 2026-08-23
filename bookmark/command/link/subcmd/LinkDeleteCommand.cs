@@ -3,13 +3,13 @@ using System.CommandLine;
 using BookMark.service;
 namespace BookMark.command.link.subcmd;
 
-public class DeleteCommand: Command
+public class LinkDeleteCommand: Command
 {
     private readonly IBookService _bookService;
 
     private readonly Option<string> _nameOption;
 
-    public DeleteCommand(IBookService bookService) : base("delete", "Delete a bookmark")
+    public LinkDeleteCommand(IBookService bookService) : base("delete", "Delete a bookmark")
     {
         _bookService = bookService;
         

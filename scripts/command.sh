@@ -23,7 +23,7 @@ dotnet build -f net10.0 --sc -a x64 --os win
 dotnet test
 
 #####################  reference ##############################
-
+dotnet reference add --project BootMarkTest.csproj  ../bookmark/BookMark.csproj
 
 #####################  restore ##############################
 dotnet restore 

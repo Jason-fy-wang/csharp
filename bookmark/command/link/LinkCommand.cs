@@ -39,10 +39,10 @@ public class LinkCommand : Command
 
     public void SubCommands()
     {
-        Subcommands.Add(new subcmd.AddCommand(_bookService));
-        Subcommands.Add(new subcmd.UpdateCommand(_bookService));
-        Subcommands.Add(new subcmd.DeleteCommand(_bookService));
-        Subcommands.Add(new subcmd.ListCommand(_bookService));
+        Subcommands.Add(new subcmd.LinkAddCommand(_bookService));
+        Subcommands.Add(new subcmd.LinkUpdateCommand(_bookService));
+        Subcommands.Add(new subcmd.LinkDeleteCommand(_bookService));
+        Subcommands.Add(new subcmd.LinkListCommand(_bookService));
     }
 
 }

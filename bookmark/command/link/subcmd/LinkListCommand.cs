@@ -3,12 +3,12 @@ using System.CommandLine;
 using BookMark.service;
 namespace BookMark.command.link.subcmd;
 
-public class ListCommand: Command
+public class LinkListCommand: Command
 {
     private readonly IBookService _bookService;
 
 
-    public ListCommand(IBookService bookService) : base("list", "List all bookmarks")
+    public LinkListCommand(IBookService bookService) : base("list", "List all bookmarks")
     {
         _bookService = bookService;
         SetAction();

@@ -3,6 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace BookMark.entity;
 
+[ExcludeFromCodeCoverage]
 public class BookMarkEntity
 {
     public required string Name { get; set; }

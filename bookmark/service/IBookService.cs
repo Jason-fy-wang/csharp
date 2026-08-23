@@ -14,4 +14,7 @@ public interface IBookService
 
     BookMarkEntity UpdateBookMark(string name, string url, string category);
 
+    List<BookMarkEntity> ImportBookMarks(List<BookMarkEntity> bookmarks);
+
+    void ExportBookMarks(string filePath);
 }

@@ -59,4 +59,30 @@ public class BookMarkService: IBookService
         return _bookmarks is null || _bookmarks.Count == 0;
     }
 
+    public List<BookMarkEntity> ImportBookMarks(List<BookMarkEntity> bookmarks)
+    {
+        
+        foreach (var book in bookmarks)
+        {
+            var existsbook = GetBookMark(book.Name);
+            if (existsbook is null)
+            {
+                _bookmarks.Add(book);
+            }else 
+            {
+                _bookmarks.Remove(existsbook);
+                _bookmarks.Add(book);
+            }
+        }
+        return _bookmarks;
+    }
+
+    public void ExportBookMarks(string filePath)
+    {
+        // Implement the logic to export bookmarks to a file here
+        // For example, you can serialize the bookmarks list to JSON and write it to a file
+        var json = System.Text.Json.JsonSerializer.Serialize(_bookmarks);
+        System.IO.File.WriteAllText(filePath, json);
+    }
+
 }
